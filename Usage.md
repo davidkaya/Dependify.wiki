@@ -6,7 +6,7 @@
   * [Multiple interfaces](#multiple-interfaces)
 - [Factory method attributes](#factory-method-attributes)
 - [Registration](#registration)
-- [Registration](#customer-assembly-resolver)
+- [Customer assembly resolver](#customer-assembly-resolver)
 
 Let's have following interface and class
 ```c#
