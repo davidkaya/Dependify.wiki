@@ -84,3 +84,7 @@ public void ConfigureServices(IServiceCollection services) {
     services.AutoRegister(); 
 }
 ```
+
+# Custom assembly resolver
+
+To use custom assembly resolver you need to implement `IAssemblyResolver` interface and provide to the extension method.
