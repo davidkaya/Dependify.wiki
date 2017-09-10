@@ -11,6 +11,18 @@ public class Audi : ICar {
 }
 ```
 
+## Lifetime
+
+Lifetimes are inherited from [Microsoft's documentation](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection#service-lifetimes-and-registration-options)
+
+| Lifetime type | Description                                                                                                                             |
+|---------------|-----------------------------------------------------------------------------------------------------------------------------------------|
+| Transient     | Transient lifetime services are created each time they are requested.                                                                   |
+| Scoped        | Scoped lifetime services are created once per request.                                                                                  |
+| Singleton     | Singleton lifetime services are created the first time they are requested and then every subsequent request will use the same instance. |
+
+Attributes are in `Register[Lifetime type]` or `Register[Lifetime type]Factory` form.
+
 ## Class Attributes
 
 ### Single interface 
@@ -47,7 +59,18 @@ public static Audi CreateAudi(IServiceProvider provider) {
 
 ## Registration
 
-To register all classes or factory methods marked with registration attributes call one of registration extension methods, e.g.
+Registration is done using one of the extension methods
+
+| Extension method                                                                                                      | Description                                                                                |
+|-----------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| `public static IServiceCollection AutoRegister(this IServiceCollection services)`                                     | Dependify scans all assemblies for the registration attributes.                            |
+| `public static IServiceCollection AutoRegister(this IServiceCollection services, params Assembly[] assemblies)`       | Dependify scans specified assemblies for the registration attributes.                      |
+| `public static IServiceCollection AutoRegister(this IServiceCollection services, string @namespace)`                  | Dependify scans all assemblies for the registration attributes in the specified namespace. |
+| `public static IServiceCollection AutoRegister(this IServiceCollection services, IAssemblyResolver assemblyResolver)` | Dependify scans assemblies resolved from `assemblyResolver`.                               |
+
+To register all classes or factory methods call one of the `AutoRegister(...)` methods. 
+
+For example to register all class and factory methods marked with registration attributes call
 
 ```c#
 public void ConfigureServices(IServiceCollection services) {
