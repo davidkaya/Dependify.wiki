@@ -1,5 +1,12 @@
 # Usage
 
+- [Lifetime](#lifetime)
+- [Class Attributes](#class-attributes)
+  * [Single interface](#single-interface)
+  * [Multiple interfaces](#multiple-interfaces)
+- [Factory method attributes](#factory-method-attributes)
+- [Registration](#registration)
+
 Let's have following interface and class
 ```c#
 public interface ICar {
@@ -11,7 +18,7 @@ public class Audi : ICar {
 }
 ```
 
-## Lifetime
+# Lifetime
 
 Lifetimes are inherited from [Microsoft's documentation](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection#service-lifetimes-and-registration-options)
 
@@ -23,9 +30,9 @@ Lifetimes are inherited from [Microsoft's documentation](https://docs.microsoft.
 
 Attributes are in `Register[Lifetime type]` or `Register[Lifetime type]Factory` form.
 
-## Class Attributes
+# Class Attributes
 
-### Single interface 
+## Single interface 
 
 If you want to add `Audi` as an implementation of `ICar` into `IServiceCollection` you just need to add `RegisterTransient`, `RegisterScoped` or `RegisterSingleton` attribute like
 
@@ -36,7 +43,7 @@ public class Audi : ICar {
 }
 ```
 
-### Multiple interfaces
+## Multiple interfaces
 
 If your class implements multiple interfaces, you can specify which one should be registered
 
@@ -47,7 +54,7 @@ public class Audi : ICar, IFuelConsumer {
 }
 ```
 
-## Factory method attributes
+# Factory method attributes
 
 If you want to add `Audi` as an implementation of `ICar` using static factory method, you can do following
 ```c#
@@ -57,7 +64,7 @@ public static Audi CreateAudi(IServiceProvider provider) {
 }
 ```
 
-## Registration
+# Registration
 
 Registration is done using one of the extension methods
 
