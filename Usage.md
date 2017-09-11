@@ -2,6 +2,7 @@
 
 - [Lifetime](#lifetime)
 - [Class Attributes](#class-attributes)
+  * [Class without interface](#class-without-interface)
   * [Single interface](#single-interface)
   * [Multiple interfaces](#multiple-interfaces)
 - [Factory method attributes](#factory-method-attributes)
