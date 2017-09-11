@@ -33,6 +33,17 @@ Attributes are in `Register[Lifetime type]` or `Register[Lifetime type]Factory` 
 
 # Class Attributes
 
+## Class without interface
+
+If you want to add a class which does not implement any interface, you can do it as you would with class that implements an interface
+
+```c#
+[RegisterTransient]
+public class Mercedes {
+
+}
+```
+
 ## Single interface 
 
 If you want to add `Audi` as an implementation of `ICar` into `IServiceCollection` you just need to add `RegisterTransient`, `RegisterScoped` or `RegisterSingleton` attribute like
